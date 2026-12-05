@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos Sánchez Criado — Portfolio</title>
+<meta name="description" content="Portfolio de Carlos Sánchez Criado: sonido, multimedia y desarrollo de aplicaciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f0ea;--fg:#111;--mute:#3d3d39;--line:#d6d3ca;--acc:#e4572e}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e0e;--fg:#f2f0ea;--mute:#c8c8c0;--line:#2a2a28}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:300 16px/1.7 Inter,system-ui,sans-serif;overflow-x:hidden}
+canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:24px 4vw;mix-blend-mode:difference;color:#fff;z-index:5;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+header nav a{margin-left:28px;position:relative}
+header nav a::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:0;background:#fff;transition:width .3s}
+header nav a:hover::after{width:100%}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 4vw}
+.hero h1{font:800 clamp(48px,11vw,170px)/.92 Syne,sans-serif;letter-spacing:-.03em}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 span:nth-child(2) i{animation-delay:.15s}
+@keyframes up{to{transform:none}}
+.hero p.role{margin-top:32px;max-width:520px;color:var(--mute);font-size:18px}
+.hero .avatar{position:absolute;right:4vw;top:50%;transform:translateY(-50%);width:clamp(120px,20vw,280px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid var(--line)}
+.hero .avatar img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.hero .avatar:hover img{transform:rotate(8deg) scale(1.06)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.btn{border:1px solid var(--fg);border-radius:99px;padding:10px 22px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;transition:.25s}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn.fill{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.fill:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+section{padding:14vh 4vw;border-top:1px solid var(--line)}
+section>h2{font:700 clamp(28px,5vw,64px)/1 Syne,sans-serif;letter-spacing:-.02em;margin-bottom:56px}
+section>h2 small{font:400 14px Inter;color:var(--acc);vertical-align:top;margin-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:28px}
+.card{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:transform .4s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--fg)}
+.card .thumb{aspect-ratio:16/10;display:grid;place-items:center;font:800 48px Syne;color:#fff;overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:20px}
+.card h3{font:700 20px Syne;margin-bottom:6px}
+.card p{color:var(--mute);font-size:14px;line-height:1.5}
+.card .tag{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}
+.row time{color:var(--mute);font-size:14px}
+.row h3{font:700 22px Syne}
+.row h3 span{font:300 16px Inter;color:var(--mute)}
+.row ul{margin-top:8px;list-style:none;color:var(--mute);font-size:15px}
+.row li::before{content:"— "}
+.skills{margin-top:48px;display:flex;flex-wrap:wrap;gap:10px}
+.skills span{border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:14px}
+footer{padding:14vh 4vw 40px;border-top:1px solid var(--line)}
+footer a.mail{font:800 clamp(24px,6vw,90px)/1 Syne;letter-spacing:-.02em;word-break:break-all;display:inline-block;transition:color .3s}
+footer a.mail:hover{color:var(--acc)}
+footer .links{margin-bottom:60px}
+footer small{display:block;margin-top:60px;color:var(--mute)}
+.rev{opacity:0;transform:translateY(40px);transition:1s cubic-bezier(.2,.8,.2,1)}
+.rev.on{opacity:1;transform:none}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:4px}.hero .avatar{position:static;transform:none;margin-bottom:32px}.hero{padding-top:100px}header nav a{margin-left:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span i{transform:none}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<header><a href="#top">CSC</a><nav><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#estudios">Estudios</a><a href="#contacto">Contacto</a></nav></header>
+
+<main id="top">
+<div class="hero">
+  <div class="avatar"><img src="img/avatar.jpg" alt="Caricatura de Carlos con gafas y barba saludando"></div>
+  <h1><span><i>Carlos</i></span><span><i>Sánchez Criado</i></span></h1>
+  <p class="role">Técnico superior en sonido y estudiante de Diseño de Aplicaciones Multimedia. Me muevo entre el audio, el diseño y el código. A Coruña, España.</p>
+  <div class="links">
+    <a class="btn" href="https://www.linkedin.com/in/carlos-sánchez-criado-168099209" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/litos0897" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="mailto:carlosanchez0897@gmail.com">Correo</a>
+    <a class="btn fill" href="cv/Carlos_Sanchez_Criado_CV.pdf" download>Descargar CV ↓</a>
+  </div>
+</div>
+
+<section id="proyectos">
+  <h2 class="rev">Proyectos<small>01</small></h2>
+  <div class="grid">
+    <a class="card rev" href="https://github.com/litos0897/hundirFlota" target="_blank" rel="noopener">
+      <div class="thumb" style="background:#e4572e">01</div>
+      <div class="body"><h3>Hundir la flota</h3><p>Juego por consola en Java contra una CPU que dispara al azar. Practica bucles, condicionales, arrays bidimensionales y entrada/salida por teclado. Proyecto en grupo de programación.</p><span class="tag">Java · Ver en GitHub →</span></div>
+    </a>
+    <a class="card rev" href="https://github.com/litos0897/CompeticionCoches" target="_blank" rel="noopener">
+      <div class="thumb" style="background:#1d3557">02</div>
+      <div class="body"><h3>Gestor de temporada de F1</h3><p>Aplicación en Java para administrar una temporada de Fórmula 1: carreras, equipos y pilotos, con la gestión de sus resultados a lo largo del campeonato.</p><span class="tag">Java · Ver en GitHub →</span></div>
+    </a>
+    <a class="card rev" href="https://github.com/litos0897/Ejercicio-React-Native" target="_blank" rel="noopener">
+      <div class="thumb" style="background:#2a9d8f">03</div>
+      <div class="body"><h3>Librería App</h3><p>App móvil para comprar en una tienda de libros, desarrollada con React Native.</p><span class="tag">React Native · Ver en GitHub →</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="experiencia">
+  <h2 class="rev">Experiencia<small>02</small></h2>
+  <div class="row rev"><time>03/2020 – 06/2021<br>Madrid</time><div><h3>Técnico de sonido en prácticas <span>· Libertad FM / Nature Radio</span></h3><ul><li>Manejo de mesas de mezclas, micrófonos, sintonías, publicidad y conexiones telefónicas o desde exteriores.</li><li>Edición de contenido para programas de emisión posterior.</li></ul></div></div>
+  <div class="row rev"><time>03/2019 – 06/2019<br>Madrid</time><div><h3>Mozo de almacén (prácticas) <span>· AVL | Technical Projects</span></h3><ul><li>Preparación y mantenimiento de material de imagen y sonido para eventos.</li><li>Confección, soldadura y ensamblaje de cableado de audio profesional (XLR, TRS/Jack, RCA, Speakon).</li></ul></div></div>
+  <div class="row rev"><time>03/2017 – 05/2017<br>A Coruña</time><div><h3>Recepcionista de alojamientos turísticos (prácticas) <span>· AC Hotels</span></h3><ul><li>Check-in y check-out, registro de huéspedes y asignación de habitaciones.</li><li>Facturación, cobros y cierres de caja. Reservas con Booking y Expedia mediante Opera, Cloudbeds y Sihot.</li></ul></div></div>
+  <div class="row rev"><time>03/2016 – 05/2016<br>A Coruña</time><div><h3>Guía de turismo (prácticas) <span>· Ayuntamiento de A Coruña</span></h3><ul><li>Visitas guiadas culturales para grandes grupos en español, inglés y francés.</li><li>Gestión logística de rutas y dinamización de grupos.</li></ul></div></div>
+  <div class="skills rev"><span>Audio profesional</span><span>Edición de audio</span><span>Mesas de mezclas</span><span>Opera · Cloudbeds · Sihot</span><span>Inglés C2</span><span>Francés B1</span></div>
+</section>
+
+<section id="estudios">
+  <h2 class="rev">Estudios<small>03</small></h2>
+  <div class="row rev"><time>09/2025 – actual<br>A Coruña</time><div><h3>Diseño de Aplicaciones Multimedia <span>· CPR Plurilingüe Liceo La Paz</span></h3></div></div>
+  <div class="row rev"><time>09/2019 – 06/2021<br>Madrid</time><div><h3>Técnico superior en Sonido para Audiovisuales y Espectáculos <span>· Escuela Superior de Imagen y Sonido CES</span></h3></div></div>
+  <div class="row rev"><time>09/2018 – 03/2019<br>A Coruña</time><div><h3>Curso de iluminación y sonido en directo <span>· Escuela MasterD</span></h3></div></div>
+  <div class="row rev"><time>2015<br>A Coruña</time><div><h3>Turismo accesible y atención al cliente con discapacidad <span>· Seminario</span></h3></div></div>
+  <div class="row rev"><time>Certificaciones</time><div><h3>Inglés C2 <span>· Cambridge English</span></h3><h3 style="margin-top:8px">Francés DELF B1 <span>· Alianza Francesa</span></h3></div></div>
+</section>
+</main>
+
+<footer id="contacto">
+  <div class="links">
+    <a class="btn" href="https://www.linkedin.com/in/carlos-sánchez-criado-168099209" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/litos0897" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn fill" href="cv/Carlos_Sanchez_Criado_CV.pdf" download>Descargar CV ↓</a>
+  </div>
+  <a class="mail" href="mailto:carlosanchez0897@gmail.com">carlosanchez0897@gmail.com</a>
+  <small>© 2026 Carlos Sánchez Criado · A Coruña</small>
+</footer>
+
+<script>
+// Aparición al hacer scroll
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+// Fondo ASCII verde que reacciona al ratón
+const c=document.getElementById('bg'),ctx=c.getContext('2d');
+const RAMP=' .:-=+*#%@',CW=9,CH=13;let W,H,cols,rows,m={x:-999,y:-999};
+const dark=matchMedia('(prefers-color-scheme:dark)'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);cols=Math.ceil(W/CW);rows=Math.ceil(H/CH);ctx.font='12px "Courier New",monospace';ctx.textBaseline='top'}
+addEventListener('resize',size);addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});size();
+let last=0;
+function loop(t){requestAnimationFrame(loop);if(t-last<40)return;last=t;
+ctx.clearRect(0,0,W,H);ctx.fillStyle=dark.matches?'#39ff6a':'#0a8f3c';
+for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+const x=i*CW,y=j*CH;
+let v=(Math.sin(i*.18+t*.0011)+Math.cos(j*.22-t*.0009)+Math.sin((i+j)*.09+t*.0006)+3)/6;
+const d=Math.hypot(x-m.x,y-m.y);if(d<170)v+=(170-d)/170*.9;
+v=Math.min(v,1);const k=Math.floor(v*(RAMP.length-1));if(k<1)continue;
+ctx.globalAlpha=.18+v*.5;ctx.fillText(RAMP[k],x,y)}}
+if(still){last=-1e9;loop(0)}else requestAnimationFrame(loop);
+</script>
+</body>
+</html>
